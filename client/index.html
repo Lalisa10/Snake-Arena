@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake Arena</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: #101218;
+        color: #f1f5f9;
+      }
+
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 24px;
+        margin: 0;
+        padding: 24px;
+      }
+
+      canvas {
+        border: 2px solid #1f2937;
+        background: #0b0d12;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.6);
+      }
+
+      #hud {
+        width: 260px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(148, 163, 184, 0.1);
+        border-radius: 10px;
+        backdrop-filter: blur(8px);
+      }
+
+      #hud h1 {
+        font-size: 1.5rem;
+        margin: 0;
+      }
+
+      #status {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 0.95rem;
+      }
+
+      #scoreboard table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+      }
+
+      #scoreboard th,
+      #scoreboard td {
+        text-align: left;
+        padding: 6px 4px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      }
+
+      #overlay {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(15, 23, 42, 0.7);
+        color: #f97316;
+        font-size: 2rem;
+        font-weight: 700;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 200ms ease;
+      }
+
+      #overlay.visible {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="overlay">Game over! Press space to respawn.</div>
+    <div id="hud">
+      <h1>Snake Arena</h1>
+      <div id="status">
+        <div id="player-count">Players: 0</div>
+        <div id="tick">Tick: 0</div>
+        <div id="connection-status">Connecting...</div>
+      </div>
+      <div>
+        <strong>Controls</strong>
+        <p style="margin: 4px 0 0 0; font-size: 0.9rem; color: #cbd5f5">
+          Arrow keys to steer • Space to restart
+        </p>
+      </div>
+      <div id="scoreboard">
+        <strong>Scoreboard</strong>
+        <table>
+          <thead>
+            <tr>
+              <th>Player</th>
+              <th>Len</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody id="scoreboard-body"></tbody>
+        </table>
+      </div>
+      <div id="debug-log" style="font-size: 0.78rem; color: #94a3b8; min-height: 20px"></div>
+    </div>
+    <canvas id="board" width="800" height="600"></canvas>
+    <script src="client.js" type="module"></script>
+  </body>
+</html>
